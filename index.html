@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="An interactive essay on phantom traffic jams. Five live simulations of the Nagel-Schreckenberg cellular automaton, in your browser, no setup." />
+  <meta name="theme-color" content="#0a0d12" />
+  <meta property="og:title" content="Phantom: how traffic jams form out of nothing" />
+  <meta property="og:description" content="The Nagel-Schreckenberg model, in five interactive figures." />
+  <title>Phantom: how traffic jams form out of nothing</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <a href="#essay" class="skip-link">Skip to essay</a>
+
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a href="#top" class="mark" aria-label="Phantom, top of essay">
+        <span class="mark-glyph" aria-hidden="true">↺</span>
+        <span class="mark-text">Phantom</span>
+      </a>
+      <p class="topbar-meta">An interactive essay, in five parts.</p>
+      <button type="button" id="rm-toggle" class="rm-btn" aria-pressed="false" aria-label="Reduce motion across all figures">Reduce motion</button>
+    </div>
+  </header>
+
+  <main id="essay" tabindex="-1">
+
+    <section id="top" class="hero" aria-labelledby="hero-h1">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="kicker">Essay, 2026</p>
+        <h1 id="hero-h1">How traffic jams form out of nothing.</h1>
+        <p class="hero-lede">Watch a busy motorway from above on a Wednesday afternoon and you will sometimes see a wave of brake lights propagate backward through a platoon of cars, for no reason any passenger could describe. This essay explains why. It does so by installing the minimum sufficient ingredients of the phenomenon, one at a time, in five interactive figures.</p>
+        <p class="hero-meta">Reading time about twenty minutes. Every figure is interactive. Default paused. Keyboard, screen reader, and reduced motion supported throughout.</p>
+        <a class="cta" href="#part-1">Begin reading</a>
+      </div>
+    </section>
+
+    <article id="part-1" class="part" aria-labelledby="p1-h">
+      <header class="part-head">
+        <p class="part-num">Part one</p>
+        <h2 id="p1-h">The mystery.</h2>
+      </header>
+
+      <div class="prose">
+        <p>Watch a busy motorway from above on a Wednesday afternoon and you will see something that, from a thousand feet, behaves like a fluid. Cars enter the frame, accelerate to cruise, drift between lanes, and exit. Most of the time the flow is laminar. Then, sometimes for no reason any passenger could ever describe, the cars compress. A wave of brake lights propagates backward through the platoon and a stationary jam of fifty cars sits where no obstacle exists. After a minute or an hour the jam dissolves at the front faster than it accretes at the back, and the wave of brake lights vanishes upstream. Nobody honked. Nothing crashed. The road is no narrower than it was a minute ago. Nothing was on fire.</p>
+        <p>This essay is about that phenomenon. It is called a phantom traffic jam, and the central claim is the one that surprises people most when they first see the simulation: phantom jams are not a malfunction of the road or the drivers. They are an emergent property of any system in which cars are dense, their reactions are noisy, and they cannot pass each other. The minimum ingredients are remarkably few. We will install them one at a time.</p>
+        <p>The figure below is a circular road. There are no junctions, no roadworks, no slow lorries, no weather. There is one lane, a fixed number of cars, and a single human imperfection: with a small probability each tick, each driver brakes for no reason. That is the entire model. Press play and watch what happens.</p>
+      </div>
+
+      <figure class="stage" aria-labelledby="fig1-title">
+        <figcaption id="fig1-title" class="stage-title">Figure 1. Cars on a closed ring.</figcaption>
+        <div class="stage-controls">
+          <button type="button" id="ring-play" class="btn" aria-pressed="false" aria-label="Play simulation">Play</button>
+          <button type="button" id="ring-step" class="btn btn-secondary">Step</button>
+          <button type="button" id="ring-reset" class="btn btn-ghost">Reset</button>
+          <button type="button" id="ring-perturb" class="btn btn-warn">Brake one car</button>
+
+          <label class="control">
+            <span class="control-label">Density <output id="ring-rho-val" class="control-value" for="ring-rho">0.25</output></span>
+            <input type="range" id="ring-rho" min="0.05" max="0.50" step="0.01" value="0.25" aria-valuetext="density 0.25, 25 cars per 100 cells" />
+          </label>
+          <label class="control">
+            <span class="control-label">Random braking <output id="ring-p-val" class="control-value" for="ring-p">30%</output></span>
+            <input type="range" id="ring-p" min="0" max="0.6" step="0.01" value="0.3" aria-valuetext="random braking probability 30 percent" />
+          </label>
+          <label class="control">
+            <span class="control-label">Max speed <output id="ring-v-val" class="control-value" for="ring-v">5</output></span>
+            <input type="range" id="ring-v" min="1" max="7" step="1" value="5" aria-valuetext="maximum speed 5 cells per tick" />
+          </label>
+        </div>
+
+        <div class="stage-canvas ring-canvas">
+          <svg id="ring-svg" viewBox="-180 -180 360 360" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig1-title fig1-desc"></svg>
+          <span id="fig1-desc" class="sr-only">A circular one-lane road of one hundred cells, with cars represented as coloured arcs. Cars move clockwise. Colour darkens with lower velocity, so jams appear as dense dark clusters.</span>
+        </div>
+
+        <dl class="readout" aria-label="Live simulation statistics">
+          <div><dt>Cars</dt><dd><output id="ring-n" aria-live="off">25</output></dd></div>
+          <div><dt>Mean speed</dt><dd><output id="ring-vbar" aria-live="off">0.00</output></dd></div>
+          <div><dt>Flow</dt><dd><output id="ring-flow" aria-live="off">0.00</output></dd></div>
+          <div><dt>Ticks</dt><dd><output id="ring-t" aria-live="off">0</output></dd></div>
+        </dl>
+        <p id="ring-status" class="status-line" role="status" aria-live="polite" aria-atomic="true"></p>
+
+        <p class="stage-note">Set density to about a quarter and press play. Within a few seconds a slow cluster will appear somewhere on the ring. It will not be where you expected and it will not dissolve. Try the brake one car button at low density to see a wave form, propagate backward, and quietly disappear.</p>
+      </figure>
+
+      <div class="prose">
+        <p>The behaviour you are watching has three robust features that the rest of the essay will explain. First, the jam moves backward against the direction of traffic. Second, the cars leaving the jam at the front are well separated and moving freely, so flow is not destroyed, only paused. Third, the jam is born without a cause that any single driver could identify. Each of these is a consequence of the model rather than an accident of it.</p>
+      </div>
+    </article>
+
+    <article id="part-2" class="part" aria-labelledby="p2-h">
+      <header class="part-head">
+        <p class="part-num">Part two</p>
+        <h2 id="p2-h">The model: Nagel and Schreckenberg.</h2>
+      </header>
+
+      <div class="prose">
+        <p>In 1992 Kai Nagel and Michael Schreckenberg published a paper that resembles, in its proportions, a small joke. Three pages of model, one page of figures, two pages of discussion. The model is a cellular automaton. The road is a one dimensional array of cells. Each cell is either empty or occupied by a car carrying an integer velocity from zero up to a fixed maximum. At every discrete timestep, every car updates in four short rules, applied in this order, to every car in parallel.</p>
+        <ol class="rule-list">
+          <li><strong>Acceleration.</strong> If the current velocity is below the maximum, increase it by one. Drivers want to go faster.</li>
+          <li><strong>Slowing.</strong> If the gap to the next car ahead is smaller than the current velocity, reduce velocity to the size of that gap. Drivers do not want to crash.</li>
+          <li><strong>Randomisation.</strong> With probability <code>p</code>, if the velocity is positive, reduce it by one. A glance at the radio. A daydream. A passenger speaking.</li>
+          <li><strong>Movement.</strong> Each car advances by its current velocity.</li>
+        </ol>
+        <p>Read the rules and notice what is not in them. There is no roadworks, no slow lorry, no junction, no rain, no driver typing on a phone. There is one human imperfection, rule three, and one safety constraint, rule two. What follows from those four rules, when the road is moderately full, is the phenomenon part one described.</p>
+        <p>The figure below applies the rules one at a time so the mechanism is visible. The road is a short straight segment of forty cells with six cars on it. Press each rule in order, then press next tick to repeat. After half a dozen ticks the cars settle into a pattern that you can recognise as the precursor of the rings you watched a moment ago.</p>
+      </div>
+
+      <figure class="stage stage-walker" aria-labelledby="fig2-title">
+        <figcaption id="fig2-title" class="stage-title">Figure 2. Step through one tick.</figcaption>
+        <div class="stage-controls walker-controls">
+          <button type="button" id="walk-r1" class="btn btn-step">1. Accelerate</button>
+          <button type="button" id="walk-r2" class="btn btn-step" aria-disabled="true">2. Slow down</button>
+          <button type="button" id="walk-r3" class="btn btn-step" aria-disabled="true">3. Random brake</button>
+          <button type="button" id="walk-r4" class="btn btn-step" aria-disabled="true">4. Move</button>
+          <button type="button" id="walk-tick" class="btn btn-secondary">Next tick</button>
+          <button type="button" id="walk-back" class="btn btn-ghost">Step back</button>
+          <button type="button" id="walk-reset" class="btn btn-ghost">Reset</button>
+        </div>
+
+        <div class="stage-canvas walker-canvas">
+          <svg id="walk-svg" viewBox="0 0 800 80" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig2-title fig2-desc"></svg>
+          <span id="fig2-desc" class="sr-only">A linear segment of forty cells with six cars. Each car shows its current velocity as a label.</span>
+        </div>
+
+        <p id="walk-status" class="status-line walker-status" role="status" aria-live="polite" aria-atomic="true">Tick zero. Press rule one to accelerate.</p>
+
+        <p class="stage-note">The buttons enforce the rule order. The screen-reader live region announces the net effect of each rule, not every car, so the announcements stay short. Step back undoes one rule application at a time.</p>
+      </figure>
+
+      <div class="prose">
+        <p>The four rules are the minimum mathematical content of the model. Each by itself is innocuous. Acceleration alone is a fleet of identical drivers all flooring it. Slowing alone is a safety rule that says nobody crashes. Randomisation alone is a Bernoulli trial with no spatial structure. Movement alone is a clock. The phenomenon only appears once all four are running together at a density that is not too low. At low density the gap in rule two is rarely binding, so the rules act independently. At high density the gap is binding most of the time, and the noise from rule three propagates backward through the chain. That backward propagation is the wave you saw in part one.</p>
+      </div>
+    </article>
+
+    <article id="part-3" class="part" aria-labelledby="p3-h">
+      <header class="part-head">
+        <p class="part-num">Part three</p>
+        <h2 id="p3-h">The fundamental diagram.</h2>
+      </header>
+
+      <div class="prose">
+        <p>Traffic engineers have measured the relationship between density and flow on every motorway with a sensor since the 1930s. The plot is universal in shape. Flow rises with density at first, reaches a maximum at a critical density, then falls. The free-flow branch on the left is the regime in which drivers do not interact with each other. The congested branch on the right is the regime in which they do. The critical density is where the maximum capacity of the road is realised, and it is also, not coincidentally, where the Nagel and Schreckenberg model begins to produce jams from noise.</p>
+        <p>The figure below generates the diagram from first principles. The simulator is run at thirty different densities, each for a long enough time that the average flow stabilises. The blue dots are the measurements. The reader can drag the vertical density line to pick a point on the curve and watch the corresponding simulation run on the small ring at the right.</p>
+      </div>
+
+      <figure class="stage stage-phase" aria-labelledby="fig3-title">
+        <figcaption id="fig3-title" class="stage-title">Figure 3. Density versus flow.</figcaption>
+        <div class="stage-controls">
+          <button type="button" id="phase-rerun" class="btn">Re-run sweep</button>
+          <label class="control">
+            <span class="control-label">Random braking <output id="phase-p-val" class="control-value" for="phase-p">30%</output></span>
+            <input type="range" id="phase-p" min="0" max="0.6" step="0.05" value="0.3" aria-valuetext="random braking probability 30 percent" />
+          </label>
+          <label class="control">
+            <span class="control-label">Current density <output id="phase-rho-val" class="control-value" for="phase-rho">0.20</output></span>
+            <input type="range" id="phase-rho" min="0.02" max="0.60" step="0.01" value="0.20" aria-valuetext="current density 0.20" />
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <div class="stage-panel">
+            <h3 class="panel-h">Fundamental diagram</h3>
+            <svg id="phase-svg" viewBox="0 0 480 280" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig3-title fig3-desc"></svg>
+            <span id="fig3-desc" class="sr-only">Scatter plot of measured flow as a function of density across 30 simulations. The relationship is non-monotone: flow rises with density, peaks at a critical density of about 0.15, then declines.</span>
+            <table class="sr-only" id="phase-table">
+              <caption>Measured flow at each density.</caption>
+              <thead><tr><th scope="col">Density</th><th scope="col">Flow</th></tr></thead>
+              <tbody id="phase-tbody"></tbody>
+            </table>
+          </div>
+          <div class="stage-panel">
+            <h3 class="panel-h">Companion simulation at this density</h3>
+            <svg id="phase-ring" viewBox="-110 -110 220 220" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Companion ring simulation at the currently selected density"></svg>
+            <dl class="readout readout-compact">
+              <div><dt>Mean speed</dt><dd><output id="phase-vbar">0.00</output></dd></div>
+              <div><dt>Flow</dt><dd><output id="phase-flow">0.00</output></dd></div>
+              <div><dt>Capacity</dt><dd><output id="phase-cap">0.00</output></dd></div>
+            </dl>
+            <p id="phase-status" class="status-line" role="status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+        </div>
+
+        <p class="stage-note">Slide the density line left and right. Below the critical density the companion ring runs smoothly. Above it, jams appear and the flow on the diagram drops away from the free-flow line. Increasing the random braking probability lowers the critical density and the peak capacity simultaneously.</p>
+      </figure>
+
+      <div class="prose">
+        <p>Two consequences of this diagram are worth holding on to. First, more cars do not always mean more throughput. Above the critical density, adding a car removes throughput. Adding the next car removes more. The marginal contribution of a vehicle on a motorway near capacity is negative. Second, the critical density is a function of driver behaviour. Smoother drivers, modelled here as smaller <code>p</code>, raise the critical density. They do not eliminate the phenomenon, but they push it later, and the same road carries more vehicles before collapsing.</p>
+      </div>
+    </article>
+
+    <article id="part-4" class="part" aria-labelledby="p4-h">
+      <header class="part-head">
+        <p class="part-num">Part four</p>
+        <h2 id="p4-h">Space and time.</h2>
+      </header>
+
+      <div class="prose">
+        <p>So far we have shown the road at one moment. To see jams as a coherent object, plot the road over time. The horizontal axis is position. The vertical axis is time, advancing downward. Each row is one tick. A bright pixel is a car. A dark pixel is empty. The result is a diagram of trajectories: each car traces a diagonal line that slopes down and to the right as the car moves forward in time.</p>
+        <p>The signature of a jam, in this diagram, is the opposite slope. A jam is a region of bright pixels that runs down and to the <em>left</em>. It is the boundary at which cars come to a stop and then leave again, and that boundary moves backward along the road at a characteristic speed. In the standard parameterisation the speed is approximately one fifth of a cell per tick, which in real units is about five kilometres per hour against the flow of traffic. This number is robust. It is a property of the model, not of the road.</p>
+      </div>
+
+      <figure class="stage stage-spacetime" aria-labelledby="fig4-title">
+        <figcaption id="fig4-title" class="stage-title">Figure 4. Space-time diagram.</figcaption>
+        <div class="stage-controls">
+          <button type="button" id="st-run" class="btn">Run 200 ticks</button>
+          <button type="button" id="st-reset" class="btn btn-ghost">Reset</button>
+          <label class="control">
+            <span class="control-label">Density <output id="st-rho-val" class="control-value" for="st-rho">0.30</output></span>
+            <input type="range" id="st-rho" min="0.05" max="0.50" step="0.01" value="0.30" aria-valuetext="density 0.30" />
+          </label>
+          <label class="control">
+            <span class="control-label">Random braking <output id="st-p-val" class="control-value" for="st-p">30%</output></span>
+            <input type="range" id="st-p" min="0" max="0.6" step="0.05" value="0.3" aria-valuetext="random braking probability 30 percent" />
+          </label>
+        </div>
+
+        <div class="stage-canvas spacetime-canvas">
+          <canvas id="st-canvas" width="600" height="320" role="img" aria-label="Space-time diagram. Horizontal axis is road position. Vertical axis is time advancing downward. Bright pixels are cars, dark pixels are empty road. Backward-leaning bright streaks are jam waves."></canvas>
+        </div>
+
+        <div class="grid-2">
+          <div class="stage-panel">
+            <h3 class="panel-h">What you are looking at, in numbers</h3>
+            <dl class="readout">
+              <div><dt>Cars on the ring</dt><dd><output id="st-n">0</output></dd></div>
+              <div><dt>Simulation length</dt><dd><output id="st-len">0 ticks</output></dd></div>
+              <div><dt>Detected jam waves</dt><dd><output id="st-waves">0</output></dd></div>
+              <div><dt>Mean wave speed</dt><dd><output id="st-wavespeed">— cells per tick</output></dd></div>
+            </dl>
+          </div>
+          <div class="stage-panel">
+            <h3 class="panel-h">Read the diagram out loud</h3>
+            <p id="st-summary" class="readout-prose">Run the simulation. A textual summary of detected jam waves will appear here.</p>
+          </div>
+        </div>
+
+        <p class="stage-note">The pattern is inherently visual; the structured summary above and the table below are the equivalent representation for non-visual readers. The space-time canvas renders only when the run button is pressed, so nothing animates by itself.</p>
+      </figure>
+
+      <div class="prose">
+        <p>One last observation about the diagram. The fact that the wave speed is approximately constant means jams behave like solitons. A jam born in one place propagates through the road with a fixed character, and when two jams meet they pass through each other rather than merging. Looking at the diagram is the cleanest way to convince yourself that the jam is a coherent object, not a name we put on a temporary clustering.</p>
+      </div>
+    </article>
+
+    <article id="part-5" class="part" aria-labelledby="p5-h">
+      <header class="part-head">
+        <p class="part-num">Part five</p>
+        <h2 id="p5-h">What actually fixes them.</h2>
+      </header>
+
+      <div class="prose">
+        <p>Given the model, three interventions are worth considering. The first is to reduce <code>p</code>, the rate at which drivers brake for no reason. This is the regime promised by adaptive cruise control and, eventually, by autonomous vehicles. The second is to reduce <code>v<sub>max</sub></code>, the speed limit. This is the regime enforced by overhead variable speed limit gantries, which is why those gantries appear in advance of congestion and not at the location of it. The third is the absence of perturbations, an idealisation of perfect drivers who never spontaneously brake. Each of the three can be tested in the figure below, side by side against the vanilla model under identical noise.</p>
+      </div>
+
+      <figure class="stage stage-compare" aria-labelledby="fig5-title">
+        <figcaption id="fig5-title" class="stage-title">Figure 5. Vanilla versus intervention.</figcaption>
+
+        <fieldset class="radio-group">
+          <legend>Intervention to test on the right ring</legend>
+          <label class="radio"><input type="radio" name="cure" value="lowp" checked /> <span>Lower random braking (smoother drivers, like adaptive cruise control)</span></label>
+          <label class="radio"><input type="radio" name="cure" value="lowv" /> <span>Lower maximum speed (variable speed limit gantry)</span></label>
+          <label class="radio"><input type="radio" name="cure" value="nop"  /> <span>No random braking (idealised perfect drivers)</span></label>
+        </fieldset>
+
+        <div class="stage-controls">
+          <button type="button" id="cmp-play" class="btn" aria-pressed="false">Play both</button>
+          <button type="button" id="cmp-step" class="btn btn-secondary">Step both</button>
+          <button type="button" id="cmp-reset" class="btn btn-ghost">Reset</button>
+          <label class="control">
+            <span class="control-label">Density <output id="cmp-rho-val" class="control-value" for="cmp-rho">0.30</output></span>
+            <input type="range" id="cmp-rho" min="0.05" max="0.50" step="0.01" value="0.30" aria-valuetext="density 0.30" />
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <div class="stage-panel">
+            <h3 class="panel-h">Vanilla Nagel-Schreckenberg</h3>
+            <svg id="cmp-left"  viewBox="-130 -130 260 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Vanilla simulation ring under the baseline parameters"></svg>
+            <dl class="readout readout-compact">
+              <div><dt>Mean speed</dt><dd><output id="cmp-left-vbar">0.00</output></dd></div>
+              <div><dt>Flow</dt><dd><output id="cmp-left-flow">0.00</output></dd></div>
+            </dl>
+          </div>
+          <div class="stage-panel">
+            <h3 class="panel-h">With intervention</h3>
+            <svg id="cmp-right" viewBox="-130 -130 260 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Intervention simulation ring under the selected mitigation"></svg>
+            <dl class="readout readout-compact">
+              <div><dt>Mean speed</dt><dd><output id="cmp-right-vbar">0.00</output></dd></div>
+              <div><dt>Flow</dt><dd><output id="cmp-right-flow">0.00</output></dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <p id="cmp-status" class="status-line" role="status" aria-live="polite" aria-atomic="true"></p>
+        <p class="stage-note">Both rings are driven by the same pseudo-random sequence, so the differences between them are caused by the intervention rather than by luck. At densities below the critical value, the interventions are nearly invisible because there is no jam to suppress. Push density above one third and the differences become large.</p>
+      </figure>
+
+      <div class="prose">
+        <p>The first intervention, lowering <code>p</code>, is the strongest. Adaptive cruise control is one of the most consequential safety technologies of the last twenty years not because it prevents collisions, although it does, but because it removes the random component of human braking. Fleets of cars with adaptive cruise control have been shown empirically to absorb the perturbations that would otherwise grow into jams, and the effect appears even when only a fifth of cars on the road are equipped.</p>
+        <p>The second intervention, lowering <code>v<sub>max</sub></code>, is counterintuitive. Drivers presented with a variable speed limit ahead of congestion frequently object on the grounds that the limit is being lowered when the road is empty. The point of the limit is that the road is about to be busy. By the time it is busy, the limit is too late. The space ahead of the gantry is where the intervention has to live.</p>
+        <p>The third intervention, eliminating random braking entirely, is the limit case. Real human drivers do not achieve it. Coordinated platoons of autonomous vehicles, on a dedicated lane, approximately do. The figure suggests, and the literature confirms, that the throughput of such a lane can be roughly twice that of a human lane at the same speed limit.</p>
+      </div>
+    </article>
+
+    <section class="colophon" aria-labelledby="col-h">
+      <h2 id="col-h">Colophon</h2>
+      <p>All simulations run client side in vanilla JavaScript. The simulator is the standard Nagel-Schreckenberg model: a one dimensional cellular automaton with periodic boundary conditions, integer velocities, and the four rule update described in part two. Random numbers come from a seeded Mulberry32 PRNG, so any figure in the essay is reproducible given its seed. The space-time diagram is rendered with a canvas; all other figures are SVG.</p>
+      <p>Sources: Nagel and Schreckenberg (1992), <em>A cellular automaton model for freeway traffic</em>, Journal de Physique I 2(12), 2221. Sugiyama et al. (2008), <em>Traffic jams without bottlenecks: experimental evidence for the physical mechanism of the formation of a jam</em>, New Journal of Physics 10. Treiber, Hennecke, and Helbing (2000), <em>Congested traffic states in empirical observations and microscopic simulations</em>, Physical Review E 62(2). Stern et al. (2018) on field experiments showing a single adaptive-cruise-control vehicle damping waves in a ring of human drivers.</p>
+      <p>Built as a portfolio piece. The full source is on GitHub. Suggestions are welcome.</p>
+    </section>
+
+  </main>
+
+  <footer class="foot" role="contentinfo">
+    <p>Phantom, an interactive essay, 2026. Vanilla HTML, CSS, JavaScript. No third party scripts.</p>
+  </footer>
+
+  <p id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
